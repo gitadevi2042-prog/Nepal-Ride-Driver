@@ -1,0 +1,56 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "brandName": "PROJECT RIDE NEPAL",
+    "driverAppName": "Nepal Ride Driver",
+    "extractionStatus": "CUSTOMER_APP_SOURCE_ABSENT_USING_DESIGN_BRIEF_TOKENS",
+    "note": "Tokens below match the active RideNepalDriverTheme in Color.kt, Type.kt, and Theme.kt. Sync any exact Customer App HEX overrides here once Customer App source files or screenshots are provided."
+  },
+  "brand": {
+    "logo": {
+      "driverLauncherForeground": "app/src/main/res/drawable/img_driver_launcher_fg.png",
+      "welcomeHeroIllustration": "app/src/main/res/drawable/img_nepal_road_hero.jpg",
+      "customerOfficialLogo": "app/src/main/res/drawable/ic_nepal_ride_logo.png",
+      "customerOfficialLogoStatus": "MATCHED_TO_CUSTOMER_APP_PHOTO"
+    }
+  },
+  "colors": {
+    "themeMode": "dark",
+    "backgroundPrimary": "#0E0D12",
+    "surfaceCard": "#17151C",
+    "surfaceElevated": "#211E28",
+    "surfaceHighlight": "#2A2633",
+    "primaryCoralButton": "#FF6B5B",
+    "primaryCoralPressed": "#E85647",
+    "primaryCoralSoft": "#FF8B7E",
+    "onPrimaryButton": "#1A0A09",
+    "accentDarkRed": "#7A1C24",
+    "accentDarkRedContainer": "#3A1217",
+    "accentDarkRedBorder": "#5D1B22",
+    "textPrimary": "#F7F5F8",
+    "textSecondary": "#B3ACB9",
+    "textMuted": "#7F7887",
+    "borderSubtle": "#2F2A36",
+    "statusSuccess": "#34D399",
+    "statusWarning": "#FBBF24",
+    "statusError": "#EF4444"
+  },
+  "typography": {
+    "displayFontFamily": "Outfit",
+    "bodyFontFamily": "Plus Jakarta Sans",
+    "displaySmallSp": 32,
+    "headlineMediumSp": 26,
+    "titleLargeSp": 20,
+    "titleMediumSp": 16,
+    "bodyLargeSp": 15,
+    "bodyMediumSp": 13,
+    "labelLargeSp": 15,
+    "labelSmallSp": 11
+  },
+  "shapes": {
+    "buttonCornerRadiusDp": 16,
+    "cardCornerRadiusDp": 24,
+    "chipCornerRadiusDp": 12,
+    "primaryButtonHeightDp": 56
+  }
+}

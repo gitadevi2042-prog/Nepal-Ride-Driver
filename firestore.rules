@@ -1,0 +1,93 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    match /drivers/{driverId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isOwner(driverId);
+      allow delete: if false;
+    }
+
+    match /vehicles/{vehicleId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.driverId == request.auth.uid;
+      allow update: if isAuthenticated() && resource.data.driverId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /rides/{rideId} {
+      allow read: if isAuthenticated() && (
+        resource.data.customerId == request.auth.uid ||
+        resource.data.driverId == request.auth.uid ||
+        resource.data.status == 'CREATED'
+      );
+
+      allow create: if isAuthenticated() && request.resource.data.customerId == request.auth.uid;
+
+      allow update: if isAuthenticated() && (
+        // Driver accepting an open ride
+        (resource.data.status == 'CREATED' && request.resource.data.driverId == request.auth.uid && request.resource.data.status == 'ACCEPTED') ||
+        // Assigned driver updating status
+        (resource.data.driverId == request.auth.uid) ||
+        // Customer updating or cancelling
+        (resource.data.customerId == request.auth.uid)
+      );
+
+      allow delete: if false;
+
+      // In-app chat between assigned driver and customer
+      match /messages/{messageId} {
+        allow read, create: if isAuthenticated();
+        allow update, delete: if false;
+      }
+    }
+
+    match /wallet_transactions/{transactionId} {
+      allow read: if isAuthenticated() && resource.data.driverId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.driverId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /admin_pricing/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read, update, delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /safety_alerts/{alertId} {
+      allow create, read: if isAuthenticated();
+      allow update, delete: if false;
+    }
+
+    match /complaints/{complaintId} {
+      allow create: if isAuthenticated();
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /saved_places/{placeId} {
+      allow read, write: if isAuthenticated() && (
+        (!('userId' in resource.data) || resource.data.userId == request.auth.uid)
+      );
+    }
+
+    match /favorite_drivers/{favoriteId} {
+      allow read, write: if isAuthenticated() && (
+        (!('userId' in resource.data) || resource.data.userId == request.auth.uid)
+      );
+    }
+  }
+}

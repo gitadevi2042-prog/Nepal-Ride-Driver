@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/firebase/firebase-tools/master/schema/firestore-blueprint.json",
+  "entities": {
+    "Ride": {
+      "collection": "rides",
+      "fields": {
+        "rideId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "pickup": { "type": "string" },
+        "destination": { "type": "string" },
+        "fare": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string" },
+        "driverId": { "type": "string", "optional": true },
+        "driverName": { "type": "string", "optional": true },
+        "ridePin": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "Driver": {
+      "collection": "drivers",
+      "fields": {
+        "driverId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "email": { "type": "string" },
+        "status": { "type": "string" },
+        "isOnline": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "totalRides": { "type": "number" }
+      }
+    },
+    "Vehicle": {
+      "collection": "vehicles",
+      "fields": {
+        "vehicleId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "brandModel": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "approvalStatus": { "type": "string" }
+      }
+    }
+  }
+}

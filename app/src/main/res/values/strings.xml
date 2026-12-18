@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Nepal Ride Driver</string>
+    <string name="brand_name">PROJECT RIDE NEPAL</string>
+    <string name="welcome_heading">Drive With PROJECT RIDE NEPAL</string>
+    <string name="welcome_description">Join our driver community, receive ride requests, earn money and drive with confidence across Nepal.</string>
+    <string name="feature_flexible_driving">Flexible Driving</string>
+    <string name="feature_secure_ride">Secure Ride System</string>
+    <string name="feature_track_earnings">Track Your Earnings</string>
+    <string name="cta_get_started">Get Started</string>
+    <string name="cta_driver_login">Driver Login</string>
+    <string name="cd_nepal_hero">Illustration of Himalayan mountains, Kathmandu skyline, and an illuminated winding road</string>
+    <string name="cd_brand_logo">PROJECT RIDE NEPAL official driver emblem</string>
+</resources>

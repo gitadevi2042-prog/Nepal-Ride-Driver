@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "database": "ai-studio-android-ridenepa-af9c666e-a96e-4cb7-9722-25a5e373d06e",
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8085,
+      "host": "127.0.0.1"
+    }
+  }
+}

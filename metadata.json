@@ -1,0 +1,6 @@
+{
+  "name": "Nepal Ride Driver",
+  "description": "Driver application for the PROJECT RIDE NEPAL platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
